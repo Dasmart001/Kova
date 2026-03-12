@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kova — Stop Building Startups Nobody Wants</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,700;1,9..144,900&family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#060407;
+  --bg2:#0a0709;
+  --card:rgba(14,10,12,0.9);
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.04);
+  --text:#ede8e3;
+  --text2:rgba(237,232,227,0.5);
+  --text3:rgba(237,232,227,0.25);
+  --amber:#f59e0b;
+  --amber2:#fbbf24;
+  --amber3:#d97706;
+  --amber4:#92400e;
+  --green:#10b981;
+  --red:#f43f5e;
+  --blue:#60a5fa;
+  --cyan:#22d3ee;
+}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;border-radius:50%;background:#fff;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:transform .1s}
+#curR{position:fixed;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .16s cubic-bezier(.25,.46,.45,.94)}
+
+/* BG LAYERS */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 110% 55% at 50% -8%, rgba(180,83,9,0.18) 0%,transparent 62%),
+    radial-gradient(ellipse 55% 45% at 2% 55%, rgba(146,64,14,0.1) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 50% at 98% 82%, rgba(14,165,233,0.06) 0%,transparent 55%)}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(245,158,11,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.025) 1px,transparent 1px);
+  background-size:80px 80px}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:280px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;padding:0 44px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(6,4,7,0.7);backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border2)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-wordmark{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.22rem;color:#fff;letter-spacing:-.5px}
+.nav-wordmark b{color:var(--amber);font-weight:800}
+.nav-links{display:flex;gap:28px}
+.nl{font-size:.8rem;font-weight:400;color:var(--text3);text-decoration:none;transition:color .2s}
+.nl:hover{color:var(--text)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.btn-ghost-sm{padding:8px 16px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--text2);font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-ghost-sm:hover{border-color:rgba(255,255,255,0.15);color:var(--text)}
+.btn-amber-sm{padding:8px 18px;border-radius:8px;background:var(--amber);border:none;color:#1a0a00;font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-amber-sm:hover{background:var(--amber2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:118px 24px 0;text-align:center;overflow:hidden}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 8px;border-radius:100px;border:1px solid rgba(245,158,11,0.25);background:rgba(180,83,9,0.08);font-size:.7rem;color:rgba(245,158,11,.75);letter-spacing:.02em;margin-bottom:28px;opacity:0;animation:up .5s .05s ease forwards}
+.badge-pip{width:5px;height:5px;border-radius:50%;background:var(--amber);animation:pip 2s infinite}
+@keyframes pip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.hero-h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.8rem,5.8vw,5.2rem);line-height:1.04;letter-spacing:-.03em;color:#fff;margin-bottom:0;max-width:840px;opacity:0;animation:up .8s .12s ease forwards}
+.hero-h1 i{font-style:italic;color:var(--amber)}
+.hero-explain{font-size:1.08rem;font-weight:300;color:var(--text2);line-height:1.82;max-width:560px;margin:22px auto 0;opacity:0;animation:up .65s .2s ease forwards}
+.hero-explain strong{font-weight:600;color:var(--text)}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:36px 0 16px;opacity:0;animation:up .5s .28s ease forwards}
+.btn-hero{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:12px;background:var(--amber);border:none;color:#1a0a00;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 6px 30px rgba(245,158,11,0.35);transition:all .2s}
+.btn-hero:hover{background:var(--amber2);transform:translateY(-2px);box-shadow:0 10px 40px rgba(245,158,11,0.45)}
+.btn-hero-ghost{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:12px;background:transparent;border:1px solid var(--border);color:var(--text2);font-family:'Outfit',sans-serif;font-size:.92rem;font-weight:400;cursor:pointer;transition:all .2s}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,0.14);color:var(--text)}
+.hero-note{font-size:.68rem;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:.04em;margin-bottom:56px;opacity:0;animation:up .4s .34s ease forwards}
+
+/* TRUSTED BY */
+.trusted-bar{opacity:0;animation:up .5s .4s ease forwards;margin-bottom:60px;width:100%}
+.trusted-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:18px}
+.logo-strip{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.tlogo{opacity:.2;transition:opacity .25s;cursor:default;display:flex;align-items:center;gap:6px}
+.tlogo:hover{opacity:.45}
+.tlogo span{font-size:.88rem;font-weight:700;color:#fff;letter-spacing:-.02em}
+
+/* HERO DASHBOARD */
+.dash-wrap{position:relative;width:100%;max-width:1040px;opacity:0;animation:up .95s .46s ease forwards}
+.dash-glow{position:absolute;inset:-80px;background:radial-gradient(ellipse 65% 50% at 50% 55%,rgba(180,83,9,0.16) 0%,transparent 70%);pointer-events:none;z-index:-1}
+
+/* floating cards */
+.fcard{position:absolute;background:rgba(10,7,9,0.93);border:1px solid var(--border);border-radius:12px;padding:13px 15px;backdrop-filter:blur(16px);z-index:10;box-shadow:0 20px 55px rgba(0,0,0,.75)}
+.fa{top:10%;left:-9%;width:200px;animation:float1 6s ease-in-out infinite}
+.fb{top:50%;right:-8%;width:186px;animation:float2 5s ease-in-out 1s infinite}
+.fc-float{bottom:8%;left:-8%;width:172px;animation:float1 7s ease-in-out .5s infinite}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.fc-tag{font-size:.55rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:6px}
+.fc-body{font-size:.7rem;color:var(--text2);line-height:1.48}
+.fc-foot{font-size:.58rem;font-family:'DM Mono',monospace;margin-top:5px;color:var(--text3)}
+.spark{display:flex;align-items:flex-end;gap:2.5px;height:24px;margin:6px 0 4px}
+.spk{flex:1;border-radius:2px 2px 0 0}
+
+/* main window */
+.win{background:rgba(7,5,8,0.97);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 52px 140px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(255,255,255,.02)}
+.titlebar{background:rgba(4,3,5,0.85);border-bottom:1px solid var(--border2);padding:13px 18px;display:flex;align-items:center;gap:12px}
+.tbd{width:11px;height:11px;border-radius:50%}
+.tb-url{flex:1;background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:5px;padding:5px 12px;font-family:'DM Mono',monospace;font-size:.62rem;color:var(--text3)}
+.tb-live{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:.6rem;color:var(--green)}
+.live-pip{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pip 1.5s infinite}
+
+.win-grid{display:grid;grid-template-columns:1fr 270px;min-height:480px}
+.win-l{padding:22px;border-right:1px solid var(--border2)}
+.win-r{padding:18px;display:flex;flex-direction:column;gap:11px;background:rgba(4,3,5,.35)}
+
+/* idea row */
+.idea-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.025);border:1px solid rgba(245,158,11,0.18);border-radius:9px;padding:11px 14px;margin-bottom:14px}
+.blink{width:7px;height:15px;background:var(--amber);border-radius:1px;animation:blink .9s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.idea-t{font-size:.88rem;font-weight:600;color:#fff;flex:1;text-align:left}
+.analyzing{flex-shrink:0;padding:4px 11px;border-radius:20px;font-size:.58rem;font-weight:600;letter-spacing:.5px;font-family:'DM Mono',monospace;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);color:var(--amber)}
+
+/* scan line */
+.scanrow{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.64rem;color:var(--text3);font-family:'DM Mono',monospace}
+.scan-tr{flex:1;height:1px;background:rgba(255,255,255,.04);overflow:hidden}
+.scan-hd{height:100%;background:linear-gradient(90deg,transparent,var(--amber),var(--amber2),transparent);animation:scanm 2.4s linear infinite}
+@keyframes scanm{0%{width:0%;margin-left:0}60%{width:75%;margin-left:0}100%{width:0%;margin-left:100%}}
+
+/* mini panels */
+.mp{background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:11px;padding:14px 16px;margin-bottom:12px}
+.mp:last-child{margin-bottom:0}
+.mph{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.mpt{font-size:.6rem;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace}
+.chip-g{padding:3px 9px;border-radius:20px;font-size:.58rem;font-weight:600;font-family:'DM Mono',monospace;background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.18);color:var(--green)}
+.chip-a{padding:3px 9px;border-radius:20px;font-size:.58rem;font-weight:600;font-family:'DM Mono',monospace;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);color:var(--amber)}
+
+.bars{display:flex;align-items:flex-end;gap:4px;height:64px;margin-bottom:8px}
+.bar{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,rgba(251,191,36,.88),rgba(180,83,9,.22));box-shadow:0 -2px 8px rgba(251,191,36,.28);animation:bpulse 3s ease-in-out infinite}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.7}}
+.ax{display:flex;justify-content:space-between;font-size:.52rem;color:var(--text3);font-family:'DM Mono',monospace}
+.dstats{display:flex;gap:18px;margin-top:10px}
+.dn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.28rem;line-height:1}
+.dl{font-size:.54rem;color:var(--text3);font-family:'DM Mono',monospace;margin-top:2px}
+
+/* competitors */
+.cr{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border2)}
+.cr:last-child{border-bottom:none}
+.crl{display:flex;align-items:center;gap:8px}
+.crico{width:26px;height:26px;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.crn{font-size:.76rem;font-weight:500;color:var(--text)}
+.crp{font-size:.58rem;color:var(--text3);font-family:'DM Mono',monospace;margin-top:1px}
+.crr{display:flex;align-items:center;gap:8px}
+.crt{font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace}
+.crb{width:44px;height:2px;background:rgba(255,255,255,.05);border-radius:1px;overflow:hidden}
+.crf{height:100%;border-radius:1px}
+
+/* OPP SCORE */
+.opp{background:linear-gradient(150deg,rgba(180,83,9,.12),rgba(4,3,5,.6));border:1px solid rgba(245,158,11,.15);border-radius:14px;padding:20px 16px;text-align:center;position:relative;overflow:hidden}
+.opp-halo{position:absolute;top:50%;left:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle,rgba(180,83,9,.25),transparent 70%);pointer-events:none}
+.opp-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(245,158,11,.18);transform:translate(-50%,-50%);pointer-events:none}
+.or1{width:80px;height:80px;animation:ro 3.5s ease-out infinite}
+.or2{width:130px;height:130px;animation:ro 3.5s ease-out 1.1s infinite}
+.or3{width:180px;height:180px;animation:ro 3.5s ease-out 2.2s infinite}
+@keyframes ro{0%{transform:translate(-50%,-50%) scale(.45);opacity:.85}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+.opp-lbl{font-size:.56rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(245,158,11,.55);font-family:'DM Mono',monospace;margin-bottom:8px;position:relative;z-index:1}
+.opp-n{font-family:'Fraunces',serif;font-weight:900;font-size:3.5rem;line-height:1;color:var(--amber2);margin-bottom:2px;position:relative;z-index:1}
+.opp-d{font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:14px;position:relative;z-index:1}
+.opp-inds{display:flex;flex-direction:column;gap:5px;position:relative;z-index:1}
+.oi{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.25);border-radius:7px;padding:6px 10px;font-size:.68rem;color:var(--text2)}
+.g-pip{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.a-pip{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber);flex-shrink:0}
+
+/* neural + mrr */
+.neural{background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:11px;padding:10px;overflow:hidden}
+.neural-lbl{font-size:.54rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:rgba(180,83,9,.45);font-family:'DM Mono',monospace;text-align:center;margin-bottom:4px}
+.mrr{background:rgba(16,185,129,.04);border:1px solid rgba(16,185,129,.1);border-radius:11px;padding:12px 14px}
+.mrr-lbl{font-size:.54rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:rgba(16,185,129,.5);font-family:'DM Mono',monospace;margin-bottom:5px}
+.mrr-n{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.65rem;color:var(--green);line-height:1;margin-bottom:3px}
+.mrr-sub{font-size:.56rem;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* ─────────────────────────────────────────────
+   STATS STRIP
+───────────────────────────────────────────── */
+.stats{position:relative;z-index:2;border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.stats-in{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.sc{padding:30px 20px;text-align:center;border-right:1px solid var(--border2)}
+.sc:last-child{border-right:none}
+.sc-n{font-family:'Fraunces',serif;font-weight:900;font-size:2.3rem;line-height:1;margin-bottom:6px}
+.sc-l{font-size:.65rem;color:var(--text3);letter-spacing:.04em;font-family:'DM Mono',monospace}
+
+/* ─────────────────────────────────────────────
+   WHAT IS KOVA — PRODUCT EXPLANATION
+───────────────────────────────────────────── */
+.explain-section{position:relative;z-index:2;padding:100px 40px;max-width:1040px;margin:0 auto}
+.eyebrow{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,158,11,.65);font-family:'DM Mono',monospace;margin-bottom:14px}
+.sec-h{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,3.8vw,3rem);line-height:1.1;letter-spacing:-.03em;color:#fff;margin-bottom:14px}
+.sec-h i{font-style:italic;color:var(--amber)}
+.sec-sub{font-size:.96rem;font-weight:300;color:var(--text2);line-height:1.82;max-width:500px;margin-bottom:52px}
+
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.explain-left{}
+.explain-right{display:flex;flex-direction:column;gap:16px}
+
+.ex-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .25s}
+.ex-card:hover{border-color:rgba(245,158,11,.2)}
+.ex-icon{font-size:1.4rem;margin-bottom:12px}
+.ex-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.02rem;color:#fff;margin-bottom:8px;letter-spacing:-.01em}
+.ex-desc{font-size:.8rem;font-weight:300;color:var(--text2);line-height:1.75}
+.ex-tag{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;border-radius:20px;font-size:.58rem;font-weight:600;font-family:'DM Mono',monospace;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);color:var(--amber)}
+
+/* ─────────────────────────────────────────────
+   HOW IT WORKS — 3 STEPS
+───────────────────────────────────────────── */
+.how-section{position:relative;z-index:2;padding:80px 40px;border-top:1px solid var(--border2)}
+.how-inner{max-width:960px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px}
+.step{padding:32px 28px;position:relative}
+.step+.step{border-left:1px solid var(--border2)}
+.step-n{font-family:'Fraunces',serif;font-size:3.2rem;font-weight:900;color:rgba(255,255,255,.05);line-height:1;margin-bottom:16px}
+.step-title{font-weight:700;font-size:1.02rem;color:#fff;margin-bottom:9px;letter-spacing:-.01em}
+.step-desc{font-size:.8rem;font-weight:300;color:var(--text2);line-height:1.75}
+.step-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+.step-tag{padding:3px 9px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--border2);font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* ─────────────────────────────────────────────
+   EXAMPLE OUTPUT — SHOW THE PRODUCT
+───────────────────────────────────────────── */
+.example-section{position:relative;z-index:2;padding:100px 40px;background:rgba(8,6,9,.6);border-top:1px solid var(--border2)}
+.example-inner{max-width:1000px;margin:0 auto}
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+
+/* Problem card */
+.prob-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden}
+.prob-card::before{content:'LIVE EXAMPLE';position:absolute;top:16px;right:16px;font-size:.52rem;font-weight:700;letter-spacing:1.5px;font-family:'DM Mono',monospace;color:rgba(245,158,11,.4);background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.14);padding:3px 8px;border-radius:4px}
+.prob-label{font-size:.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:10px}
+.prob-text{font-family:'Fraunces',serif;font-weight:700;font-size:1.18rem;line-height:1.45;color:#fff;margin-bottom:18px;font-style:italic}
+.prob-source{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.src-pill{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--border2);font-size:.65rem;color:var(--text2)}
+.src-count{font-weight:700;color:var(--amber);font-family:'DM Mono',monospace}
+
+.pain-bar-row{margin-bottom:18px}
+.pb-label{font-size:.6rem;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:5px;display:flex;justify-content:space-between}
+.pb-track{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px;transition:width 1.5s ease}
+
+/* Result card */
+.result-card{background:var(--card);border:1px solid rgba(245,158,11,.18);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.result-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.result-idea-label{font-size:.58rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,158,11,.55);font-family:'DM Mono',monospace;margin-bottom:8px}
+.result-idea{font-family:'Fraunces',serif;font-weight:900;font-size:1.45rem;line-height:1.25;color:#fff;letter-spacing:-.02em}
+.big-score{text-align:center;flex-shrink:0}
+.bs-n{font-family:'Fraunces',serif;font-weight:900;font-size:2.8rem;line-height:1;color:var(--amber2)}
+.bs-label{font-size:.55rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(245,158,11,.5);font-family:'DM Mono',monospace;margin-top:2px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg-item{background:rgba(255,255,255,.02);border:1px solid var(--border2);border-radius:9px;padding:11px 12px}
+.sg-label{font-size:.56rem;color:var(--text3);letter-spacing:1px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:4px}
+.sg-val{font-weight:700;font-size:.95rem;color:#fff}
+.sg-bar{height:2px;border-radius:1px;margin-top:7px;overflow:hidden;background:rgba(255,255,255,.05)}
+.sg-fill{height:100%;border-radius:1px}
+.idea-tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.i-tag{padding:5px 11px;border-radius:6px;font-size:.68rem;font-weight:500;border:1px solid var(--border2);color:var(--text2)}
+
+/* ─────────────────────────────────────────────
+   PROBLEM RADAR — LIVE FEED
+───────────────────────────────────────────── */
+.radar-section{position:relative;z-index:2;padding:100px 40px;border-top:1px solid var(--border2)}
+.radar-inner{max-width:1000px;margin:0 auto}
+.radar-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:52px}
+.radar-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .25s,transform .2s;position:relative;overflow:hidden}
+.radar-card:hover{border-color:rgba(245,158,11,.2);transform:translateY(-3px)}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.rc-fire{font-size:1.2rem}
+.rc-score-badge{padding:4px 10px;border-radius:6px;font-family:'DM Mono',monospace;font-size:.62rem;font-weight:700;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--amber)}
+.rc-problem{font-size:.82rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:14px;font-style:italic}
+.rc-sources{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.rc-src{display:flex;align-items:center;justify-content:space-between;font-size:.65rem;color:var(--text2)}
+.rc-src-name{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace}
+.rc-src-count{font-weight:700;color:var(--amber);font-family:'DM Mono',monospace}
+.rc-idea{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12);border-radius:8px;padding:10px 12px;font-size:.75rem;color:var(--text2);line-height:1.55}
+.rc-idea strong{color:var(--amber2);font-weight:600}
+.rc-mkt{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.rc-mkt-val{font-size:.68rem;font-weight:700;color:var(--green);font-family:'DM Mono',monospace}
+.rc-comp-badge{font-size:.58rem;padding:3px 8px;border-radius:4px;font-family:'DM Mono',monospace;font-weight:600}
+.comp-low{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.18);color:var(--green)}
+.comp-med{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);color:var(--amber)}
+
+/* ─────────────────────────────────────────────
+   PAIN MINING SECTION
+───────────────────────────────────────────── */
+.pain-section{position:relative;z-index:2;padding:100px 40px;background:rgba(8,6,9,.6);border-top:1px solid var(--border2)}
+.pain-inner{max-width:1000px;margin:0 auto}
+.pain-demo{margin-top:52px;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.pd-bar{background:rgba(4,3,5,.8);border-bottom:1px solid var(--border2);padding:12px 18px;display:flex;align-items:center;gap:12px}
+.pd-dots{display:flex;gap:5px}
+.pd-search{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;padding:8px 14px;display:flex;align-items:center;gap:9px}
+.pd-search-icon{color:var(--amber);font-size:.85rem}
+.pd-search-text{font-size:.82rem;color:var(--text2)}
+.pd-search-blink{width:6px;height:14px;background:var(--amber);border-radius:1px;animation:blink .9s step-end infinite}
+.pd-body{display:grid;grid-template-columns:1fr 2fr;gap:0}
+.pd-left{padding:20px;border-right:1px solid var(--border2)}
+.pd-right{padding:20px}
+.pd-query-label{font-size:.58rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:12px}
+.pd-complaint{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border2);cursor:pointer;transition:background .2s}
+.pd-complaint:last-child{border-bottom:none}
+.pd-c-num{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--amber);font-weight:700;min-width:18px;margin-top:1px}
+.pd-c-text{font-size:.78rem;color:var(--text2);line-height:1.5}
+.pd-result-label{font-size:.58rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:12px}
+.pd-gen-idea{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:10px;padding:16px;margin-bottom:12px}
+.pd-gi-label{font-size:.56rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:rgba(245,158,11,.5);font-family:'DM Mono',monospace;margin-bottom:7px}
+.pd-gi-idea{font-weight:700;font-size:.95rem;color:#fff;line-height:1.4;margin-bottom:12px}
+.pd-scores-row{display:flex;gap:8px}
+.pd-score-chip{padding:4px 10px;border-radius:6px;font-size:.62rem;font-weight:700;font-family:'DM Mono',monospace;text-align:center}
+
+/* ─────────────────────────────────────────────
+   IDEA FEED — TIKTOK STYLE
+───────────────────────────────────────────── */
+.feed-section{position:relative;z-index:2;padding:100px 40px;border-top:1px solid var(--border2)}
+.feed-inner{max-width:1000px;margin:0 auto}
+.feed-scroll{display:flex;gap:16px;margin-top:52px;overflow:hidden;position:relative}
+.feed-scroll::after{content:'';position:absolute;right:0;top:0;bottom:0;width:120px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}
+.feed-card{flex-shrink:0;width:280px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .25s}
+.feed-card:hover{border-color:rgba(245,158,11,.2)}
+.fc-prob-label{font-size:.56rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:7px}
+.fc-prob-text{font-size:.82rem;color:var(--text2);line-height:1.55;margin-bottom:14px;font-style:italic}
+.fc-arrow{text-align:center;color:var(--amber);font-size:.8rem;margin-bottom:14px;opacity:.5}
+.fc-idea-label{font-size:.56rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:rgba(245,158,11,.5);font-family:'DM Mono',monospace;margin-bottom:7px}
+.fc-idea-text{font-weight:700;font-size:.92rem;color:#fff;line-height:1.4;margin-bottom:14px}
+.fc-meta-row{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border2)}
+.fc-mkt{font-size:.68rem;font-weight:700;color:var(--green);font-family:'DM Mono',monospace}
+.fc-score-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;color:var(--amber2);font-family:'Fraunces',serif}
+
+/* ─────────────────────────────────────────────
+   FEATURES GRID
+───────────────────────────────────────────── */
+.features-section{position:relative;z-index:2;padding:100px 40px;background:rgba(8,6,9,.55);border-top:1px solid var(--border2)}
+.features-inner{max-width:1040px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-top:52px}
+.f-card{background:var(--bg);padding:28px 26px;transition:background .25s;position:relative}
+.f-card:hover{background:rgba(255,255,255,.015)}
+.f-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.2),transparent);opacity:0;transition:opacity .3s}
+.f-card:hover::before{opacity:1}
+.f-num{font-size:.58rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:13px}
+.f-title{font-weight:700;font-size:1rem;color:#fff;margin-bottom:8px;letter-spacing:-.01em}
+.f-desc{font-size:.78rem;font-weight:300;color:var(--text2);line-height:1.75}
+
+/* ─────────────────────────────────────────────
+   SHARE CARD (VIRAL LOOP)
+───────────────────────────────────────────── */
+.viral-section{position:relative;z-index:2;padding:100px 40px;border-top:1px solid var(--border2)}
+.viral-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.viral-text{}
+.viral-card-demo{background:var(--card);border:1px solid rgba(245,158,11,.2);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.vc-brand{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.vc-logo-sm{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--amber2),var(--amber4));display:flex;align-items:center;justify-content:center}
+.vc-brand-name{font-weight:800;font-size:.9rem;color:#fff;font-family:'Outfit',sans-serif}
+.vc-brand-name b{color:var(--amber)}
+.vc-problem{font-size:.78rem;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:.04em;margin-bottom:6px}
+.vc-problem-text{font-size:.95rem;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:18px;font-style:italic}
+.vc-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.vc-score-item{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:8px;padding:10px 12px}
+.vc-si-label{font-size:.56rem;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.vc-si-val{font-weight:700;font-size:.9rem;color:#fff}
+.vc-final-score{text-align:center;padding:14px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.15);border-radius:10px;margin-bottom:14px}
+.vc-fs-n{font-family:'Fraunces',serif;font-weight:900;font-size:2.2rem;color:var(--amber2);line-height:1}
+.vc-fs-label{font-size:.58rem;color:rgba(245,158,11,.5);font-family:'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.vc-footer{font-size:.62rem;color:var(--text3);font-family:'DM Mono',monospace;text-align:center;letter-spacing:.08em}
+
+/* ─────────────────────────────────────────────
+   PRICING
+───────────────────────────────────────────── */
+.pricing-section{position:relative;z-index:2;padding:100px 40px;background:rgba(8,6,9,.55);border-top:1px solid var(--border2)}
+.pricing-inner{max-width:940px;margin:0 auto}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px}
+.pc{background:rgba(12,9,13,.9);border:1px solid var(--border);border-radius:13px;padding:26px 22px;transition:border-color .2s}
+.pc.hot{border-color:rgba(245,158,11,.28);background:linear-gradient(155deg,rgba(180,83,9,.08),rgba(4,3,5,.8))}
+.pc-plan{font-size:.6rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:12px}
+.hot .pc-plan{color:rgba(245,158,11,.65)}
+.pc-price{font-family:'Fraunces',serif;font-size:2.7rem;font-weight:900;color:#fff;line-height:1;margin-bottom:3px}
+.pc-per{font-size:.68rem;color:var(--text3);font-family:'DM Mono',monospace}
+.pc-div{height:1px;background:var(--border2);margin:16px 0}
+.pc-desc{font-size:.76rem;font-weight:300;color:var(--text2);line-height:1.68;margin-bottom:18px}
+.pc-feats{list-style:none;margin-bottom:22px}
+.pc-feats li{display:flex;align-items:flex-start;gap:7px;font-size:.74rem;font-weight:300;color:var(--text2);padding:4px 0}
+.pfc{color:rgba(16,185,129,.7);flex-shrink:0;font-size:.76rem;margin-top:1px}
+.btn-price-amber{width:100%;padding:11px;border-radius:8px;background:var(--amber);border:none;color:#1a0a00;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-price-amber:hover{background:var(--amber2);transform:translateY(-1px)}
+.btn-price-line{width:100%;padding:11px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--text2);font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:400;cursor:pointer;transition:all .2s}
+.btn-price-line:hover{border-color:rgba(255,255,255,.14);color:var(--text)}
+
+/* ─────────────────────────────────────────────
+   VALIDATE BOX
+───────────────────────────────────────────── */
+.validate-section{position:relative;z-index:2;padding:80px 40px;border-top:1px solid var(--border2)}
+.validate-center{max-width:660px;margin:0 auto;text-align:center}
+.v-card{background:rgba(9,7,10,.95);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:28px;box-shadow:0 28px 80px rgba(0,0,0,.55);transition:border-color .3s}
+.v-card:focus-within{border-color:rgba(245,158,11,.22)}
+.vc-top{padding:15px 20px 0;font-size:.56rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3);font-family:'DM Mono',monospace;text-align:left}
+textarea#vtx{width:100%;min-height:110px;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:300;line-height:1.75;padding:12px 20px 15px;caret-color:var(--amber)}
+textarea#vtx::placeholder{color:rgba(237,232,227,.16)}
+.v-err{display:none;margin:0 18px 12px;background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.14);border-radius:7px;padding:9px 13px;font-size:.72rem;color:rgba(244,63,94,.8)}
+.v-err.on{display:block}
+.vc-bot{border-top:1px solid var(--border2);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,3,5,.5)}
+.vc-hint{font-size:.58rem;color:var(--text3);font-family:'DM Mono',monospace}
+.v-run{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;background:var(--amber);color:#1a0a00;border:none;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;opacity:.35}
+.v-run:not(:disabled){opacity:1}
+.v-run:hover:not(:disabled){background:var(--amber2);transform:translateY(-1px)}
+#res-zone{max-width:900px;margin:36px auto 0}
+
+/* CTA */
+.cta-section{position:relative;z-index:2;padding:120px 40px;text-align:center}
+.cta-h{font-family:'Fraunces',serif;font-weight:900;font-style:italic;font-size:clamp(2.4rem,5vw,4rem);line-height:1.06;letter-spacing:-.03em;color:#fff;margin-bottom:18px}
+.cta-h strong{font-style:normal;color:var(--amber2)}
+.cta-sub{font-size:.96rem;font-weight:300;color:var(--text2);line-height:1.8;margin-bottom:34px}
+.cta-note{font-size:.64rem;color:var(--text3);font-family:'DM Mono',monospace;margin-top:14px;letter-spacing:.04em}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--border2);padding:26px 44px;display:flex;justify-content:space-between;align-items:center}
+.ft{font-size:.68rem;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* UTILS */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:860px){
+  nav{padding:0 18px}.nav-links{display:none}
+  .hero{padding:90px 18px 0}
+  .fa,.fb,.fc-float{display:none}
+  .win-grid{grid-template-columns:1fr}.win-r{display:none}
+  .stats-in{grid-template-columns:1fr 1fr}
+  .explain-grid,.example-grid,.viral-inner{grid-template-columns:1fr}
+  .steps,.feat-grid,.price-grid{grid-template-columns:1fr}
+  .step+.step{border-left:none;border-top:1px solid var(--border2)}
+  .pd-body{grid-template-columns:1fr}
+  .radar-grid{grid-template-columns:1fr}
+  .feed-scroll{flex-direction:column;overflow:visible}.feed-scroll::after{display:none}
+  .feed-card{width:100%}
+  footer{flex-direction:column;gap:6px;padding:20px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="bg-grid"></div>
+<div class="noise"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <defs><linearGradient id="kg" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>
+      <rect width="30" height="30" rx="8" fill="url(#kg)"/>
+      <path d="M10 8L10 22M10 15L19 8M10 15L20 22" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="nav-wordmark">Kova<b>.</b></div>
+  </div>
+  <div class="nav-links">
+    <a class="nl" href="#product">Product</a>
+    <a class="nl" href="#radar">Problem Radar</a>
+    <a class="nl" href="#pricing">Pricing</a>
+  </div>
+  <div class="nav-r">
+    <button class="btn-ghost-sm">Sign in</button>
+    <button class="btn-amber-sm" onclick="document.getElementById('validate-anchor').scrollIntoView({behavior:'smooth'})">Find My Next Startup →</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-badge"><div class="badge-pip"></div>New · Problem Radar is now live</div>
+
+  <h1 class="hero-h1">Stop building startups<br><i>nobody wants</i></h1>
+
+  <p class="hero-explain">
+    Kova scans millions of real conversations across Reddit, Twitter, and App Store reviews to find <strong>startup ideas people are already begging for</strong> — then scores each opportunity with a full investor-grade analysis in 60 seconds.
+  </p>
+
+  <div class="hero-ctas">
+    <button class="btn-hero" onclick="document.getElementById('validate-anchor').scrollIntoView({behavior:'smooth'})">
+      Find My Next Startup
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1a0a00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="btn-hero-ghost">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.1"/><path d="M6 5.5l4 2-4 2V5.5z" fill="currentColor"/></svg>
+      See example output
+    </button>
+  </div>
+  <div class="hero-note">FREE · NO SIGNUP · RESULTS IN ~60 SECONDS</div>
+
+  <!-- logos -->
+  <div class="trusted-bar">
+    <div class="trusted-lbl">Founders at these companies validated their ideas with Kova</div>
+    <div class="logo-strip">
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><rect width="14" height="14" rx="3" fill="#F26522"/><text x="3.5" y="11" font-family="Outfit,sans-serif" font-weight="800" font-size="9" fill="white">Y</text></svg><span>Y Combinator</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="5" r="3" fill="white" opacity=".7"/><path d="M3 13c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="white" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/></svg><span>HubSpot</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L13 7L7 13L1 7Z" fill="white" opacity=".7"/></svg><span>Linear</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 13L7 3L12 13H2Z" fill="white" opacity=".7"/></svg><span>Vercel</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="5" cy="4" r="3" fill="#F24E1E" opacity=".8"/><circle cx="5" cy="10" r="3" fill="#0ACF83" opacity=".8"/><circle cx="10" cy="7" r="3" fill="#A259FF" opacity=".8"/></svg><span>Figma</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="white" stroke-width="1.4" opacity=".7"/><circle cx="7" cy="7" r="2.5" fill="white" opacity=".7"/></svg><span>Loom</span></div>
+      <div class="tlogo"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L7 3L11 11M5 8h4" stroke="white" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/></svg><span>Accel</span></div>
+    </div>
+  </div>
+
+  <!-- HERO DASHBOARD -->
+  <div class="dash-wrap">
+    <div class="dash-glow"></div>
+    <div class="fcard fa">
+      <div class="fc-tag" style="color:rgba(255,78,0,.7)">🟠 Reddit · r/freelance</div>
+      <div class="fc-body">"I hate chasing clients for invoices. I've lost $8K this year to late payments."</div>
+      <div class="fc-foot">↑ 3.1K upvotes · Hot · 2h ago</div>
+    </div>
+    <div class="fcard fb">
+      <div class="fc-tag" style="color:#22d3ee">📈 Google Trends</div>
+      <div class="spark">
+        <div class="spk" style="height:28%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:40%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:50%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:62%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:75%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:85%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:92%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+        <div class="spk" style="height:100%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.15))"></div>
+      </div>
+      <div class="fc-foot" style="color:#22d3ee">+340% YoY ↑</div>
+    </div>
+    <div class="fcard fc-float">
+      <div class="fc-tag" style="color:#a78bfa">✦ Twitter Signal</div>
+      <div class="fc-body">"need a tool that reminds clients to pay without me looking desperate"</div>
+      <div class="fc-foot">4.9K impressions · Rising fast</div>
+    </div>
+    <div class="win">
+      <div class="titlebar">
+        <div style="display:flex;gap:5px"><div class="tbd" style="background:#ff5f56"></div><div class="tbd" style="background:#ffbd2e"></div><div class="tbd" style="background:#27c93f"></div></div>
+        <div class="tb-url">kova.ai/analyze · 5-agent market intelligence running…</div>
+        <div class="tb-live"><div class="live-pip"></div>LIVE</div>
+      </div>
+      <div class="win-grid">
+        <div class="win-l">
+          <div class="idea-row"><div class="blink"></div><div class="idea-t">AI tool that writes LinkedIn posts</div><div class="analyzing">ANALYZING</div></div>
+          <div class="scanrow"><span>Scanning 47 data sources</span><div class="scan-tr"><div class="scan-hd"></div></div><span style="color:var(--amber)">LIVE</span></div>
+          <div class="mp">
+            <div class="mph"><span class="mpt">Search Demand Analysis</span><span class="chip-g">↑ Explosive Growth</span></div>
+            <div class="bars">
+              <div class="bar" style="height:30%"></div><div class="bar" style="height:38%;animation-delay:.12s"></div><div class="bar" style="height:34%;animation-delay:.24s"></div><div class="bar" style="height:51%;animation-delay:.36s"></div><div class="bar" style="height:60%;animation-delay:.48s"></div><div class="bar" style="height:69%;animation-delay:.6s"></div><div class="bar" style="height:65%;animation-delay:.72s"></div><div class="bar" style="height:81%;animation-delay:.84s"></div><div class="bar" style="height:87%;animation-delay:.96s"></div><div class="bar" style="height:94%;animation-delay:1.08s"></div><div class="bar" style="height:90%;animation-delay:1.2s"></div><div class="bar" style="height:100%;animation-delay:1.32s"></div>
+            </div>
+            <div class="ax"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+            <div class="dstats">
+              <div><div class="dn" style="color:var(--green)">8,400</div><div class="dl">searches/mo</div></div>
+              <div><div class="dn" style="color:var(--amber)">+340%</div><div class="dl">YoY growth</div></div>
+              <div><div class="dn" style="color:var(--blue)">$4.2B</div><div class="dl">TAM</div></div>
+            </div>
+          </div>
+          <div class="mp">
+            <div class="mph"><span class="mpt">Competitor Intelligence</span><span class="chip-a">Medium Competition</span></div>
+            <div class="cr"><div class="crl"><div class="crico" style="background:#1a1a2e"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#1a1a2e"/><path d="M8 7h10v2H8zM11 9h4v10h-4z" fill="white" opacity=".9"/></svg></div><div><div class="crn">Taplio</div><div class="crp">$49/mo</div></div></div><div class="crr"><div class="crt">12K/mo</div><div class="crb"><div class="crf" style="width:72%;background:var(--amber)"></div></div></div></div>
+            <div class="cr"><div class="crl"><div class="crico"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#FF7A59"/><circle cx="13" cy="10" r="3.5" fill="white" opacity=".9"/><path d="M7 19c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".9"/></svg></div><div><div class="crn">HubSpot</div><div class="crp">$45/mo</div></div></div><div class="crr"><div class="crt">890K/mo</div><div class="crb"><div class="crf" style="width:95%;background:#FF7A59"></div></div></div></div>
+            <div class="cr"><div class="crl"><div class="crico"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="5" fill="#00A1E0"/><path d="M13 7c-1.7 0-3.1 1-3.8 2.4-.4-.1-.8-.2-1.2-.2-1.7 0-3 1.3-3 3 0 1.7 1.3 3 3 3h10c1.4 0 2.5-1.1 2.5-2.5s-1.1-2.5-2.5-2.5c-.1 0-.2 0-.3 0C17.4 8.4 15.3 7 13 7z" fill="white" opacity=".9"/></svg></div><div><div class="crn">Salesforce</div><div class="crp">$75/mo</div></div></div><div class="crr"><div class="crt">4.2M/mo</div><div class="crb"><div class="crf" style="width:100%;background:#00A1E0"></div></div></div></div>
+          </div>
+        </div>
+        <div class="win-r">
+          <div class="opp">
+            <div class="opp-halo"></div><div class="opp-ring or1"></div><div class="opp-ring or2"></div><div class="opp-ring or3"></div>
+            <div class="opp-lbl">Opportunity Score</div>
+            <div class="opp-n">8.2</div>
+            <div class="opp-d">out of 10.0</div>
+            <div class="opp-inds">
+              <div class="oi"><div class="g-pip"></div>High Market Demand</div>
+              <div class="oi"><div class="a-pip"></div>Medium Competition</div>
+              <div class="oi"><div class="g-pip"></div>High Revenue Potential</div>
+            </div>
+          </div>
+          <div class="neural">
+            <div class="neural-lbl">AI Analyzing Connections</div>
+            <svg width="100%" height="88" viewBox="0 0 232 88">
+              <defs><radialGradient id="rg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#b45309" stop-opacity=".9"/><stop offset="100%" stop-color="#b45309" stop-opacity="0"/></radialGradient></defs>
+              <line x1="116" y1="44" x2="22" y2="14" stroke="rgba(180,83,9,.4)" stroke-width="1"><animate attributeName="stroke-opacity" values=".4;.85;.4" dur="1.9s" repeatCount="indefinite"/></line>
+              <line x1="116" y1="44" x2="210" y2="18" stroke="rgba(251,191,36,.4)" stroke-width="1"><animate attributeName="stroke-opacity" values=".4;.85;.4" dur="2.4s" repeatCount="indefinite"/></line>
+              <line x1="116" y1="44" x2="20" y2="74" stroke="rgba(34,211,238,.3)" stroke-width="1"><animate attributeName="stroke-opacity" values=".3;.75;.3" dur="2s" repeatCount="indefinite"/></line>
+              <line x1="116" y1="44" x2="212" y2="72" stroke="rgba(245,158,11,.3)" stroke-width="1"><animate attributeName="stroke-opacity" values=".3;.75;.3" dur="2.7s" repeatCount="indefinite"/></line>
+              <circle cx="116" cy="44" r="6" fill="url(#rg2)"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="22" cy="14" r="3.5" fill="rgba(180,83,9,.7)"><animate attributeName="opacity" values=".7;1;.7" dur="1.9s" repeatCount="indefinite"/></circle>
+              <circle cx="210" cy="18" r="3.5" fill="rgba(251,191,36,.7)"><animate attributeName="opacity" values=".7;1;.7" dur="2.4s" repeatCount="indefinite"/></circle>
+              <circle cx="20" cy="74" r="3" fill="rgba(34,211,238,.7)"><animate attributeName="opacity" values=".7;1;.7" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="212" cy="72" r="3" fill="rgba(245,158,11,.7)"><animate attributeName="opacity" values=".7;1;.7" dur="2.7s" repeatCount="indefinite"/></circle>
+              <circle cx="0" cy="0" r="2" fill="#f59e0b"><animateMotion dur="1.9s" repeatCount="indefinite" path="M116,44 L22,14"/></circle>
+              <circle cx="0" cy="0" r="2" fill="#fbbf24"><animateMotion dur="2.4s" repeatCount="indefinite" path="M116,44 L210,18"/></circle>
+              <circle cx="0" cy="0" r="1.5" fill="#22d3ee"><animateMotion dur="2s" repeatCount="indefinite" path="M116,44 L20,74"/></circle>
+            </svg>
+          </div>
+          <div class="mrr">
+            <div class="mrr-lbl">Y1 MRR Projection</div>
+            <div class="mrr-n">$42K</div>
+            <div class="mrr-sub">realistic · break-even Month 5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="sc"><div class="sc-n" style="color:var(--amber2)">2,400+</div><div class="sc-l">IDEAS VALIDATED</div></div>
+    <div class="sc"><div class="sc-n" style="color:var(--green)">60s</div><div class="sc-l">ANALYSIS TIME</div></div>
+    <div class="sc"><div class="sc-n" style="color:var(--amber)">5</div><div class="sc-l">AI AGENTS</div></div>
+    <div class="sc"><div class="sc-n" style="color:var(--cyan)">100+</div><div class="sc-l">DATA SIGNALS</div></div>
+  </div>
+</div>
+
+<!-- ══ PRODUCT EXPLANATION ══ -->
+<section class="explain-section" id="product">
+  <div class="eyebrow">What is Kova</div>
+  <h2 class="sec-h">Not an idea generator.<br>A <i>startup intelligence</i> platform.</h2>
+  <p class="sec-sub">Most tools give you random ideas. Kova finds <strong>real problems people are actively complaining about</strong>, then proves the market exists before you write a single line of code.</p>
+  <div class="explain-grid">
+    <div>
+      <div class="ex-card" style="margin-bottom:16px">
+        <div class="ex-icon">🔍</div>
+        <div class="ex-title">Scans where founders don't look</div>
+        <div class="ex-desc">Kova reads Reddit threads, Twitter complaints, App Store 1-star reviews, and forum posts — the places where real frustrations live. Not Google. Not trend reports. Actual human pain.</div>
+        <div class="ex-tag">Reddit · Twitter · App Store · Forums</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-icon">⚡</div>
+        <div class="ex-title">5 agents run in parallel</div>
+        <div class="ex-desc">Market research, competitor intel, VC scoring, technical planning, and financial projections — all at once. What takes a founder 2 weeks, Kova delivers in 60 seconds with higher accuracy.</div>
+        <div class="ex-tag">60-second full analysis</div>
+      </div>
+    </div>
+    <div class="explain-right">
+      <div class="ex-card">
+        <div class="ex-icon">📊</div>
+        <div class="ex-title">Opportunity scoring on every idea</div>
+        <div class="ex-desc">Every problem gets scored across demand, competition, monetization, and build difficulty. You get a single number — the Opportunity Score — that tells you if the idea is worth pursuing.</div>
+        <div class="ex-tag">Opportunity Score out of 10</div>
+      </div>
+      <div class="ex-card">
+        <div class="ex-icon">🗺️</div>
+        <div class="ex-title">30-day playbook to first revenue</div>
+        <div class="ex-desc">Not just analysis — a daily action plan for the next 30 days. Customer discovery interviews, landing page copy, acquisition tests, and the exact milestone that proves your idea works.</div>
+        <div class="ex-tag">Day-by-day execution plan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<div class="how-section">
+  <div class="how-inner">
+    <div class="eyebrow" style="text-align:center">How Kova works</div>
+    <h2 class="sec-h" style="text-align:center;max-width:none;margin-bottom:0">Three steps to a validated idea</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Find real problems</div>
+        <div class="step-desc">Kova scans Reddit complaints, Twitter frustrations, App Store reviews, and SaaS forum threads in real time. It clusters them into problem signals ranked by pain intensity.</div>
+        <div class="step-tags"><span class="step-tag">Reddit</span><span class="step-tag">Twitter</span><span class="step-tag">App Store</span><span class="step-tag">Indie Hackers</span></div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">AI scores the opportunity</div>
+        <div class="step-desc">5 specialized agents analyze market demand, competition landscape, VC investability, technical complexity, and financial projections. All running simultaneously.</div>
+        <div class="step-tags"><span class="step-tag">Market Research</span><span class="step-tag">Competitors</span><span class="step-tag">VC Score</span><span class="step-tag">Financials</span></div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">Get your validated report</div>
+        <div class="step-desc">A full GO / PIVOT / NO-GO verdict with opportunity score, MRR projections, competitor gaps, and a 30-day playbook to your first paying customer.</div>
+        <div class="step-tags"><span class="step-tag">Verdict</span><span class="step-tag">MRR Model</span><span class="step-tag">30-Day Plan</span><span class="step-tag">Idea Variants</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXAMPLE OUTPUT ══ -->
+<section class="example-section" id="example">
+  <div class="example-inner">
+    <div class="eyebrow">Example output</div>
+    <h2 class="sec-h">See exactly what you get</h2>
+    <p class="sec-sub">This is a real output from Kova — the same format you'll receive in 60 seconds.</p>
+    <div class="example-grid">
+      <div class="prob-card">
+        <div class="prob-label">Problem Detected</div>
+        <div class="prob-text">"Freelancers struggle to track invoices and chase clients for late payments"</div>
+        <div class="prob-source">
+          <div class="src-pill">🟠 Reddit <span class="src-count">1,240</span> mentions</div>
+          <div class="src-pill">✦ Twitter <span class="src-count">3,800</span> mentions</div>
+          <div class="src-pill">★ App Store <span class="src-count">410</span> reviews</div>
+        </div>
+        <div class="pain-bar-row">
+          <div class="pb-label"><span>Pain Intensity</span><span style="color:var(--red)">Very High</span></div>
+          <div class="pb-track"><div class="pb-fill" style="width:91%;background:linear-gradient(90deg,var(--red),#f97316)"></div></div>
+        </div>
+        <div class="pain-bar-row">
+          <div class="pb-label"><span>Search Demand</span><span style="color:var(--green)">8,400/mo</span></div>
+          <div class="pb-track"><div class="pb-fill" style="width:84%;background:linear-gradient(90deg,var(--green),#34d399)"></div></div>
+        </div>
+        <div class="pain-bar-row">
+          <div class="pb-label"><span>Market Size</span><span style="color:var(--blue)">$1.2B TAM</span></div>
+          <div class="pb-track"><div class="pb-fill" style="width:72%;background:linear-gradient(90deg,var(--blue),#93c5fd)"></div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <div class="result-idea-label">Startup Opportunity</div>
+            <div class="result-idea">AI invoice dashboard for freelancers</div>
+          </div>
+          <div class="big-score">
+            <div class="bs-n">9.1</div>
+            <div class="bs-label">Score</div>
+          </div>
+        </div>
+        <div class="score-grid">
+          <div class="sg-item"><div class="sg-label">Demand</div><div class="sg-val" style="color:var(--green)">9 / 10</div><div class="sg-bar"><div class="sg-fill" style="width:90%;background:var(--green)"></div></div></div>
+          <div class="sg-item"><div class="sg-label">Competition</div><div class="sg-val" style="color:var(--amber)">6 / 10</div><div class="sg-bar"><div class="sg-fill" style="width:60%;background:var(--amber)"></div></div></div>
+          <div class="sg-item"><div class="sg-label">Monetization</div><div class="sg-val" style="color:var(--green)">8 / 10</div><div class="sg-bar"><div class="sg-fill" style="width:80%;background:var(--green)"></div></div></div>
+          <div class="sg-item"><div class="sg-label">Build Difficulty</div><div class="sg-val" style="color:var(--blue)">Low</div><div class="sg-bar"><div class="sg-fill" style="width:30%;background:var(--blue)"></div></div></div>
+        </div>
+        <div class="idea-tag-row">
+          <span class="i-tag" style="background:rgba(16,185,129,.06);border-color:rgba(16,185,129,.15);color:var(--green)">✓ Strong signal</span>
+          <span class="i-tag">$29–$79/mo SaaS</span>
+          <span class="i-tag">4–6 wk MVP</span>
+          <span class="i-tag">Break-even M5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLEM RADAR ══ -->
+<section class="radar-section" id="radar">
+  <div class="radar-inner">
+    <div class="eyebrow">Problem Radar</div>
+    <h2 class="sec-h">Trending problems.<br><i>Right now.</i></h2>
+    <p class="sec-sub">Kova's Problem Radar scans the internet in real time and surfaces the complaints people can't stop posting about — each one a potential startup.</p>
+    <div class="radar-grid">
+      <div class="radar-card">
+        <div class="rc-top"><div class="rc-fire">🔥</div><div class="rc-score-badge">9.3 / 10</div></div>
+        <div class="rc-problem">"Managing multiple AI subscriptions is a nightmare. I spend $400/mo and can't track any of it."</div>
+        <div class="rc-sources">
+          <div class="rc-src"><span class="rc-src-name">🟠 Reddit</span><span class="rc-src-count">1,240</span></div>
+          <div class="rc-src"><span class="rc-src-name">✦ Twitter</span><span class="rc-src-count">3,800</span></div>
+          <div class="rc-src"><span class="rc-src-name">★ App Store</span><span class="rc-src-count">410</span></div>
+        </div>
+        <div class="rc-idea"><strong>Startup opportunity →</strong> Dashboard that manages all AI subscriptions in one place with usage analytics.</div>
+        <div class="rc-mkt"><div class="rc-mkt-val">$50M+ market</div><div class="rc-comp-badge comp-low">Low Competition</div></div>
+      </div>
+      <div class="radar-card">
+        <div class="rc-top"><div class="rc-fire">🔥</div><div class="rc-score-badge">8.7 / 10</div></div>
+        <div class="rc-problem">"Small YouTubers can't afford a thumbnail designer. I spend hours on Canva and it still looks bad."</div>
+        <div class="rc-sources">
+          <div class="rc-src"><span class="rc-src-name">🟠 Reddit</span><span class="rc-src-count">890</span></div>
+          <div class="rc-src"><span class="rc-src-name">✦ Twitter</span><span class="rc-src-count">2,100</span></div>
+          <div class="rc-src"><span class="rc-src-name">📱 Forums</span><span class="rc-src-count">620</span></div>
+        </div>
+        <div class="rc-idea"><strong>Startup opportunity →</strong> AI thumbnail generator trained on high-performing YouTube thumbnails by niche.</div>
+        <div class="rc-mkt"><div class="rc-mkt-val">$120M+ market</div><div class="rc-comp-badge comp-med">Medium Competition</div></div>
+      </div>
+      <div class="radar-card">
+        <div class="rc-top"><div class="rc-fire">🔥</div><div class="rc-score-badge">8.4 / 10</div></div>
+        <div class="rc-problem">"Shopify stores getting 100+ support tickets daily with zero good AI solution that understands products."</div>
+        <div class="rc-sources">
+          <div class="rc-src"><span class="rc-src-name">🟠 Reddit</span><span class="rc-src-count">1,100</span></div>
+          <div class="rc-src"><span class="rc-src-name">★ App Store</span><span class="rc-src-count">780</span></div>
+          <div class="rc-src"><span class="rc-src-name">📱 Indie Hackers</span><span class="rc-src-count">340</span></div>
+        </div>
+        <div class="rc-idea"><strong>Startup opportunity →</strong> AI chatbot auto-trained on Shopify product catalog for instant customer support.</div>
+        <div class="rc-mkt"><div class="rc-mkt-val">$200M+ market</div><div class="rc-comp-badge comp-med">Medium Competition</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN MINING ══ -->
+<section class="pain-section">
+  <div class="pain-inner">
+    <div class="eyebrow">Pain Mining</div>
+    <h2 class="sec-h">Search complaints.<br>Get <i>startup ideas.</i></h2>
+    <p class="sec-sub">Type any industry or customer type. Kova surfaces the top complaints and turns each one into a validated startup opportunity.</p>
+    <div class="pain-demo">
+      <div class="pd-bar">
+        <div class="pd-dots"><div class="tbd" style="background:#ff5f56"></div><div class="tbd" style="background:#ffbd2e"></div><div class="tbd" style="background:#27c93f"></div></div>
+        <div class="pd-search">
+          <div class="pd-search-icon">🔍</div>
+          <div class="pd-search-text">Freelancer problems</div>
+          <div class="pd-search-blink"></div>
+        </div>
+      </div>
+      <div class="pd-body">
+        <div class="pd-left">
+          <div class="pd-query-label">Top complaints found</div>
+          <div class="pd-complaint"><div class="pd-c-num">01</div><div class="pd-c-text">Clients paying invoices late — average 47 days overdue</div></div>
+          <div class="pd-complaint"><div class="pd-c-num">02</div><div class="pd-c-text">Tracking project scope and avoiding scope creep</div></div>
+          <div class="pd-complaint"><div class="pd-c-num">03</div><div class="pd-c-text">Managing contracts and legal agreements without a lawyer</div></div>
+          <div class="pd-complaint"><div class="pd-c-num">04</div><div class="pd-c-text">Calculating tax and keeping financial records clean</div></div>
+          <div class="pd-complaint"><div class="pd-c-num">05</div><div class="pd-c-text">Finding consistent clients without relying on platforms</div></div>
+        </div>
+        <div class="pd-right">
+          <div class="pd-result-label">Generated startup idea</div>
+          <div class="pd-gen-idea">
+            <div class="pd-gi-label">Complaint → Opportunity</div>
+            <div class="pd-gi-idea">AI invoice reminder system that automatically chases late payments and predicts which clients will pay late before you even send.</div>
+            <div class="pd-scores-row">
+              <div class="pd-score-chip" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:var(--green)">Demand: 9/10</div>
+              <div class="pd-score-chip" style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);color:var(--amber)">Comp: 5/10</div>
+              <div class="pd-score-chip" style="background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);color:var(--blue)">Rev: $2M+</div>
+              <div class="pd-score-chip" style="background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--text2)">Build: Low</div>
+            </div>
+          </div>
+          <div style="text-align:center;padding:8px 0">
+            <button class="btn-amber-sm" onclick="document.getElementById('validate-anchor').scrollIntoView({behavior:'smooth'})">Generate My Startup Ideas →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IDEA FEED ══ -->
+<section class="feed-section">
+  <div class="feed-inner">
+    <div class="eyebrow">Startup Idea Feed</div>
+    <h2 class="sec-h">Scroll through<br><i>live opportunities</i></h2>
+    <p class="sec-sub">New problems surface every day. Browse the feed — each card is a validated startup opportunity with real demand behind it.</p>
+    <div class="feed-scroll">
+      <div class="feed-card">
+        <div class="fc-prob-label">Problem</div>
+        <div class="fc-prob-text">"Remote teams waste hours in async catch-up. No good tool for quick video updates."</div>
+        <div class="fc-arrow">↓</div>
+        <div class="fc-idea-label">Opportunity</div>
+        <div class="fc-idea-text">Async video messaging platform built for distributed engineering teams.</div>
+        <div class="fc-meta-row"><div class="fc-mkt">$500M+ market</div><div class="fc-score-circle">8.6</div></div>
+      </div>
+      <div class="feed-card">
+        <div class="fc-prob-label">Problem</div>
+        <div class="fc-prob-text">"Small restaurants can't afford a marketing agency but need local SEO and social content."</div>
+        <div class="fc-arrow">↓</div>
+        <div class="fc-idea-label">Opportunity</div>
+        <div class="fc-idea-text">AI marketing co-pilot for independent restaurants — posts, SEO, Google reviews, all automated.</div>
+        <div class="fc-meta-row"><div class="fc-mkt">$80M+ market</div><div class="fc-score-circle">8.1</div></div>
+      </div>
+      <div class="feed-card">
+        <div class="fc-prob-label">Problem</div>
+        <div class="fc-prob-text">"Developers spend 40% of time in meetings they don't need to be in. No smart filtering exists."</div>
+        <div class="fc-arrow">↓</div>
+        <div class="fc-idea-label">Opportunity</div>
+        <div class="fc-idea-text">Calendar AI that declines or delegates meetings automatically based on your work priorities.</div>
+        <div class="fc-meta-row"><div class="fc-mkt">$340M+ market</div><div class="fc-score-circle">7.9</div></div>
+      </div>
+      <div class="feed-card">
+        <div class="fc-prob-label">Problem</div>
+        <div class="fc-prob-text">"SaaS founders have no idea which features users love vs. which ones they never touch."</div>
+        <div class="fc-arrow">↓</div>
+        <div class="fc-idea-label">Opportunity</div>
+        <div class="fc-idea-text">Feature usage heatmap + AI recommendations for what to cut, keep, and double down on.</div>
+        <div class="fc-meta-row"><div class="fc-mkt">$150M+ market</div><div class="fc-score-circle">8.4</div></div>
+      </div>
+      <div class="feed-card">
+        <div class="fc-prob-label">Problem</div>
+        <div class="fc-prob-text">"Indie hackers launching on Product Hunt have no idea if their copy converts until it's too late."</div>
+        <div class="fc-arrow">↓</div>
+        <div class="fc-idea-label">Opportunity</div>
+        <div class="fc-idea-text">Launch copy optimizer that predicts upvote rate and suggests winning headlines before launch day.</div>
+        <div class="fc-meta-row"><div class="fc-mkt">$40M+ market</div><div class="fc-score-circle">7.8</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="features-section" id="features">
+  <div class="features-inner">
+    <div class="eyebrow">Everything included</div>
+    <h2 class="sec-h">Six reports.<br>One analysis.</h2>
+    <p class="sec-sub">Every Kova validation runs all six agents simultaneously and packages them into a single actionable report.</p>
+    <div class="feat-grid">
+      <div class="f-card"><div class="f-num">01 — MARKET</div><div class="f-title">Real Market Demand</div><div class="f-desc">TAM/SAM/SOM with sources, Google Trends signals, Reddit pain-point posts, search intent data, and precise ICP definition.</div></div>
+      <div class="f-card"><div class="f-num">02 — COMPETITION</div><div class="f-title">Competitor Intelligence</div><div class="f-desc">8 direct competitors with estimated MRR, pricing teardowns, full SWOT, and the exact market gap you can exploit.</div></div>
+      <div class="f-card"><div class="f-num">03 — INVESTMENT</div><div class="f-title">YC-Calibrated Scoring</div><div class="f-desc">10 criteria scored the way Y Combinator partners evaluate ideas. Percentile rank and Paul Graham's honest take.</div></div>
+      <div class="f-card"><div class="f-num">04 — ENGINEERING</div><div class="f-title">Build Plan & Stack</div><div class="f-desc">MVP feature spec, recommended stack, build time, cost range, no-code path, biggest tech risk, fastest validation shortcut.</div></div>
+      <div class="f-card"><div class="f-num">05 — FINANCE</div><div class="f-title">Financial Projections</div><div class="f-desc">Three-scenario MRR model (conservative/realistic/optimistic), LTV/CAC by channel, pricing, and break-even timeline.</div></div>
+      <div class="f-card"><div class="f-num">06 — EXECUTION</div><div class="f-title">30-Day Playbook</div><div class="f-desc">Daily tasks for your first 30 days — discovery interviews, landing page copy, acquisition tests, and first revenue milestone.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIRAL SHARE CARD ══ -->
+<section class="viral-section">
+  <div class="viral-inner">
+    <div class="viral-text">
+      <div class="eyebrow">Built-in growth loop</div>
+      <h2 class="sec-h" style="margin-bottom:14px">Every report<br>is shareable.</h2>
+      <p style="font-size:.96rem;font-weight:300;color:var(--text2);line-height:1.82;margin-bottom:24px">When founders share their Kova report on Twitter and Indie Hackers, they drive new signups — automatically. Your validation becomes our marketing.</p>
+      <div style="display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text2)"><span style="color:var(--amber);font-size:.9rem">→</span>Share to Twitter with one click</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text2)"><span style="color:var(--amber);font-size:.9rem">→</span>Post to Indie Hackers automatically</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--text2)"><span style="color:var(--amber);font-size:.9rem">→</span>LinkedIn share card with your score</div>
+      </div>
+    </div>
+    <div class="viral-card-demo">
+      <div class="vc-brand">
+        <div class="vc-logo-sm">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 3L4 11M4 7L9 3M4 7L10 11" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="vc-brand-name">Kova<b>.</b></div>
+        <div style="flex:1"></div>
+        <div style="font-size:.58rem;color:var(--text3);font-family:'DM Mono',monospace">Startup Report</div>
+      </div>
+      <div class="vc-problem">Problem detected</div>
+      <div class="vc-problem-text">"Freelancers hate chasing clients for invoices."</div>
+      <div class="vc-scores">
+        <div class="vc-score-item"><div class="vc-si-label">Demand</div><div class="vc-si-val" style="color:var(--green)">9 / 10</div></div>
+        <div class="vc-score-item"><div class="vc-si-label">Competition</div><div class="vc-si-val" style="color:var(--amber)">5 / 10</div></div>
+        <div class="vc-score-item"><div class="vc-si-label">Revenue</div><div class="vc-si-val" style="color:var(--blue)">$2M+</div></div>
+        <div class="vc-score-item"><div class="vc-si-label">Difficulty</div><div class="vc-si-val" style="color:var(--green)">Low</div></div>
+      </div>
+      <div class="vc-final-score">
+        <div class="vc-fs-n">8.7</div>
+        <div class="vc-fs-label">Opportunity Score / 10</div>
+      </div>
+      <div class="vc-footer">FOUND USING KOVA · KOVA.AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="sec-h">One validation can save<br><i>six months of building.</i></h2>
+    <div class="price-grid">
+      <div class="pc">
+        <div class="pc-plan">Free</div>
+        <div class="pc-price">$0</div>
+        <div class="pc-per">forever</div>
+        <div class="pc-div"></div>
+        <div class="pc-desc">Test the tool and validate your first idea at zero cost.</div>
+        <ul class="pc-feats">
+          <li><span class="pfc">✓</span>3 validations per month</li>
+          <li><span class="pfc">✓</span>Basic 5-agent report</li>
+          <li><span class="pfc">✓</span>Opportunity Score</li>
+          <li><span class="pfc">✓</span>Top 3 competitors</li>
+        </ul>
+        <button class="btn-price-line">Get started free</button>
+      </div>
+      <div class="pc">
+        <div class="pc-plan">Starter</div>
+        <div class="pc-price">$12</div>
+        <div class="pc-per">per month</div>
+        <div class="pc-div"></div>
+        <div class="pc-desc">For founders actively searching for their next idea.</div>
+        <ul class="pc-feats">
+          <li><span class="pfc">✓</span>Unlimited idea searches</li>
+          <li><span class="pfc">✓</span>Problem Radar access</li>
+          <li><span class="pfc">✓</span>Pain Mining tool</li>
+          <li><span class="pfc">✓</span>Idea Feed (daily updates)</li>
+          <li><span class="pfc">✓</span>Share cards</li>
+        </ul>
+        <button class="btn-price-line">Start Starter</button>
+      </div>
+      <div class="pc hot">
+        <div class="pc-plan">Pro · Most popular</div>
+        <div class="pc-price">$29</div>
+        <div class="pc-per">per month</div>
+        <div class="pc-div"></div>
+        <div class="pc-desc">For founders who need the full picture before they build.</div>
+        <ul class="pc-feats">
+          <li><span class="pfc">✓</span>Everything in Starter</li>
+          <li><span class="pfc">✓</span>Full 5-agent council</li>
+          <li><span class="pfc">✓</span>Market analysis + MVP builder</li>
+          <li><span class="pfc">✓</span>Financial projections</li>
+          <li><span class="pfc">✓</span>30-day execution playbook</li>
+          <li><span class="pfc">✓</span>PDF + JSON export</li>
+        </ul>
+        <button class="btn-price-amber">Start Pro trial</button>
+      </div>
+      <div class="pc">
+        <div class="pc-plan">Agency</div>
+        <div class="pc-price">$79</div>
+        <div class="pc-per">per month</div>
+        <div class="pc-div"></div>
+        <div class="pc-desc">For accelerators and consultants validating ideas for clients.</div>
+        <ul class="pc-feats">
+          <li><span class="pfc">✓</span>Everything in Pro</li>
+          <li><span class="pfc">✓</span>5 team seats</li>
+          <li><span class="pfc">✓</span>White-label reports</li>
+          <li><span class="pfc">✓</span>API access</li>
+          <li><span class="pfc">✓</span>Custom branding</li>
+        </ul>
+        <button class="btn-price-line">Contact sales</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALIDATE BOX ══ -->
+<div class="validate-section" id="validate-anchor">
+  <div class="validate-center">
+    <div class="eyebrow">Try it now — free</div>
+    <h2 class="sec-h" style="font-size:1.9rem;margin-bottom:8px">Paste your idea.<br>Get the truth in 60 seconds.</h2>
+    <p style="font-size:.84rem;font-weight:300;color:var(--text3)">Free · No signup · 5-agent analysis</p>
+    <div class="v-card" id="vc-input">
+      <div class="vc-top">Your startup idea</div>
+      <textarea id="vtx" placeholder="Describe your SaaS idea — the problem it solves, who it's for, how it works. More detail = sharper analysis."></textarea>
+      <div class="v-err" id="verr"></div>
+      <div class="vc-bot">
+        <span class="vc-hint" id="vhint">0 chars · Ctrl+Enter to run</span>
+        <button class="v-run" id="vbtn" disabled>
+          Get Startup Ideas
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1a0a00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="res-zone"></div>
+</div>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div style="max-width:620px;margin:0 auto">
+    <h2 class="cta-h">Your next startup deserves<br><strong>honest intelligence</strong></h2>
+    <p class="cta-sub">42% of startups fail because nobody wanted what they built.<br>Kova exists so you're not one of them.</p>
+    <button class="btn-hero" onclick="document.getElementById('validate-anchor').scrollIntoView({behavior:'smooth'})">
+      Find My Next Startup
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1a0a00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="cta-note">NO CREDIT CARD · NO SIGNUP · INSTANT RESULTS</div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:9px">
+    <svg width="20" height="20" viewBox="0 0 30 30" fill="none"><defs><linearGradient id="kgf" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#kgf)"/><path d="M10 8L10 22M10 15L19 8M10 15L20 22" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="ft">© 2026 Kova, Inc.</div>
+  </div>
+  <div class="ft">Not financial advice · For research purposes only</div>
+</footer>
+
+<script>
+/* cursor */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR)})();
+document.querySelectorAll('button,a,.tlogo,.radar-card,.feed-card,.ex-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curR.style.width='52px';curR.style.height='52px';curR.style.borderColor='rgba(245,158,11,0.5)'});
+  el.addEventListener('mouseleave',()=>{curR.style.width='32px';curR.style.height='32px';curR.style.borderColor='rgba(255,255,255,0.2)'});
+});
+
+/* validate */
+const ta=document.getElementById('vtx'),hint=document.getElementById('vhint'),btn=document.getElementById('vbtn'),err=document.getElementById('verr');
+ta.addEventListener('input',()=>{const l=ta.value.length;hint.textContent=`${l} chars · Ctrl+Enter to run`;btn.disabled=l<20;err.classList.remove('on')});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)go()});
+btn.addEventListener('click',go);
+
+function sl(ms){return new Promise(r=>setTimeout(r,ms))}
+function setS(msg,pct){const s=document.getElementById('ls-msg'),b=document.getElementById('ls-b');if(s)s.textContent=msg;if(b)b.style.width=pct+'%'}
+
+async function go(){
+  const idea=ta.value.trim();
+  if(idea.length<20){err.textContent='Describe your idea in at least 20 characters.';err.classList.add('on');return}
+  const rz=document.getElementById('res-zone');
+  rz.innerHTML=`<div style="max-width:640px;margin:0 auto;text-align:center;padding:52px 24px;border:1px solid rgba(245,158,11,0.12);border-radius:14px;background:rgba(9,7,10,.92)">
+    <div style="font-size:1.8rem;display:inline-block;animation:spin 1.4s linear infinite;margin-bottom:14px;opacity:.5">◈</div>
+    <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;margin-bottom:8px;letter-spacing:-.02em">5-Agent Council Running</div>
+    <div id="ls-msg" style="font-size:.68rem;color:rgba(245,158,11,.6);font-family:'DM Mono',monospace;margin-bottom:16px">Initializing…</div>
+    <div style="width:200px;height:1px;background:rgba(255,255,255,0.06);border-radius:1px;margin:0 auto;overflow:hidden"><div id="ls-b" style="height:100%;width:3%;background:linear-gradient(90deg,var(--amber3),var(--amber2));border-radius:1px;transition:width .6s ease"></div></div>
+  </div>`;
+  btn.disabled=true;
+  try{
+    setS('Agent 1: Market Researcher analyzing…',10);const market=await cA('MARKET',idea);await sl(900);
+    setS('Agent 2: Competitor Intelligence scanning…',28);const comp=await cA('COMP',idea);await sl(900);
+    setS('Agent 3: VC Evaluator scoring…',46);const vc=await cA('VC',idea);await sl(900);
+    setS('Agent 4: Tech Expert planning…',64);const tech=await cA('TECH',idea);await sl(900);
+    setS('Agent 5: Finance Model running…',82);const fin=await cA('FIN',idea);await sl(700);
+    setS('Synthesizing verdict…',94);const syn=await cSyn(idea,{market,comp,vc,tech,fin});
+    setS('Done.',100);await sl(300);
+    window._kv={market,comp,vc,tech,fin,synthesis:syn};
+    render({market,comp,vc,tech,fin},syn);
+  }catch(e){console.error(e);rz.innerHTML=`<div style="max-width:640px;margin:0 auto;border-left:2px solid rgba(244,63,94,.4);background:rgba(244,63,94,.04);border-radius:0 10px 10px 0;padding:14px 18px;font-size:.78rem;color:rgba(244,63,94,.8);font-family:'DM Mono',monospace">${e.message}</div>`}
+  finally{btn.disabled=false}
+}
+
+function sc(n){return n>=70?'var(--green)':n>=50?'var(--amber)':'var(--red)'}
+function vcol(v){return v==='GO'?'var(--green)':v==='NO-GO'?'var(--red)':'var(--amber)'}
+
+function render(ag,syn){
+  const m=ag.market,c=ag.comp,v=ag.vc,t=ag.tech,f=ag.fin;
+  const verdict=v?.vcVerdict||'PIVOT',score=v?.overallScore||65;
+  const vClr=vcol(verdict),circ=2*Math.PI*40,off=circ*(1-score/100);
+  document.getElementById('res-zone').innerHTML=`
+<div style="animation:fadeUp .5s ease forwards;max-width:880px;margin:0 auto">
+  <div style="display:grid;grid-template-columns:1fr auto;background:rgba(9,7,10,.96);border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 28px 80px rgba(0,0,0,.7)">
+    <div style="padding:36px 40px">
+      <div style="font-size:.56rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(237,232,227,.2);font-family:'DM Mono',monospace;margin-bottom:12px">5-AGENT COUNCIL · FINAL VERDICT</div>
+      <div style="font-family:'Fraunces',serif;font-weight:900;font-size:3.8rem;letter-spacing:-.04em;color:${vClr};line-height:1;margin-bottom:14px">${verdict}</div>
+      <div style="font-size:.9rem;font-weight:300;color:rgba(237,232,227,.45);line-height:1.7;max-width:380px">${v?.vcNote||''}</div>
+    </div>
+    <div style="min-width:168px;padding:30px 24px;border-left:1px solid rgba(255,255,255,0.05);background:rgba(4,3,5,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+      <div style="font-size:.54rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(237,232,227,.18);font-family:'DM Mono',monospace">SCORE</div>
+      <div style="position:relative;width:96px;height:96px">
+        <svg viewBox="0 0 100 100" width="96" height="96" style="position:absolute;inset:0;transform:rotate(-90deg)">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="7"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="${sc(score)}" stroke-width="7" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" style="transition:stroke-dashoffset 1.5s ease"/>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:${sc(score)}">${score}</div>
+      </div>
+      <div style="font-size:.56rem;color:rgba(237,232,227,.2);font-family:'DM Mono',monospace;text-align:center">${v?.ycPercentile||'TOP 30%'}</div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+    ${[['Market Demand',m?.demandScore||0,m?.trendDirection||'—'],['Competition',c?.competitionScore||0,'Landscape'],['Monetization',f?.monetizationScore||0,'Score'],['Build Ease',Math.round((10-(t?.techComplexityScore||5))*10),t?.buildTimeWeeks||'—']].map(([lbl,n,sub])=>`
+    <div style="background:rgba(9,7,10,.9);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px">
+      <div style="font-size:.56rem;letter-spacing:1px;text-transform:uppercase;color:rgba(237,232,227,.2);font-family:'DM Mono',monospace;margin-bottom:7px">${lbl}</div>
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.7rem;color:${sc(n)};margin-bottom:4px;line-height:1">${n}</div>
+      <div style="font-size:.54rem;color:rgba(237,232,227,.2);font-family:'DM Mono',monospace;margin-bottom:9px">${sub}</div>
+      <div style="height:1px;background:rgba(255,255,255,0.05);overflow:hidden"><div style="height:100%;width:${n}%;background:${sc(n)};transition:width 1.2s ease"></div></div>
+    </div>`).join('')}
+  </div>
+  ${syn?.brutalHonesty?`<div style="background:rgba(244,63,94,0.04);border:1px solid rgba(244,63,94,0.12);border-radius:12px;padding:20px 22px;margin-bottom:12px">
+    <div style="font-size:.56rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(244,63,94,.55);font-family:'DM Mono',monospace;margin-bottom:8px">COUNCIL CONSENSUS</div>
+    <div style="font-size:.82rem;font-weight:300;color:rgba(237,232,227,.5);line-height:1.85">${syn.brutalHonesty}</div>
+  </div>`:''}
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
+    ${['conservative','realistic','optimistic'].map(k=>{const s=f?.[k];if(!s)return'';const cols={conservative:'rgba(237,232,227,.35)',realistic:'var(--amber)',optimistic:'var(--green)'};const bds={conservative:'rgba(255,255,255,.06)',realistic:'rgba(245,158,11,.18)',optimistic:'rgba(16,185,129,.18)'};return`<div style="border:1px solid ${bds[k]};border-radius:12px;padding:18px;background:rgba(9,7,10,.8)">
+      <div style="font-size:.54px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:${cols[k]};font-family:'DM Mono',monospace;margin-bottom:5px;font-size:.54rem">${s.label}</div>
+      <div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:1.35rem;color:${cols[k]};margin-bottom:10px">${s.m12MRR}</div>
+      <div style="font-size:.64rem;font-weight:300;color:rgba(237,232,227,.3);line-height:1.75;font-family:'DM Mono',monospace">M3: ${s.m3MRR}<br>M6: ${s.m6MRR}<br>Break-even: ${s.breakEven}</div>
+    </div>`}).join('')}
+  </div>
+  ${syn?.playbook?`<div style="background:rgba(9,7,10,.9);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:22px;margin-bottom:12px">
+    <div style="font-size:.56rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(34,211,238,.4);font-family:'DM Mono',monospace;margin-bottom:14px">30-DAY PLAYBOOK</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${Object.values(syn.playbook).map((wk,i)=>`<div style="background:rgba(4,3,5,.6);border:1px solid rgba(255,255,255,0.04);border-radius:9px;padding:14px">
+        <div style="font-size:.54rem;font-weight:600;color:rgba(34,211,238,.4);font-family:'DM Mono',monospace;margin-bottom:4px">WEEK ${i+1}</div>
+        <div style="font-weight:700;font-size:.82rem;color:#fff;margin-bottom:9px">${wk.title}</div>
+        ${(wk.days||[]).map(d=>`<div style="display:flex;gap:8px;font-size:.67rem;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03)"><span style="color:rgba(34,211,238,.38);font-family:'DM Mono',monospace;min-width:50px;flex-shrink:0">${d.day}</span><span style="font-weight:300;color:rgba(237,232,227,.38)">${d.task}</span></div>`).join('')}
+      </div>`).join('')}
+    </div>
+  </div>`:''}
+  <div style="text-align:center;padding:14px 0">
+    <button onclick="dlR()" style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:9px;background:var(--amber);color:#1a0a00;border:none;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--amber2)'" onmouseout="this.style.background='var(--amber)'">Download full report</button>
+    <div style="margin-top:9px;font-size:.6rem;color:rgba(237,232,227,.16);font-family:'DM Mono',monospace;letter-spacing:.04em">ALL 5 AGENT ANALYSES · 30-DAY PLAYBOOK · JSON</div>
+  </div>
+</div>`;
+}
+
+/* API prompts */
+const P={
+MARKET:i=>`Market Researcher. IDEA:"${i}". JSON only:\n{"tam":"$XB","sam":"$XM","som":"$XM","demandScore":75,"trendDirection":"Rising","trendReason":"why","redditPosts":[{"title":"p","subreddit":"r/s","upvotes":100,"sentiment":"positive"},{"title":"p2","subreddit":"r/s2","upvotes":80,"sentiment":"positive"},{"title":"p3","subreddit":"r/s3","upvotes":300,"sentiment":"neutral"}],"icp":"ICP","topPainPoints":["p1","p2","p3","p4"],"marketInsight":"insight"}`,
+COMP:i=>`Competitor Intelligence. IDEA:"${i}". JSON only:\n{"competitionScore":65,"directCompetitors":[{"name":"Co1","estMRR":"$50K","founded":"2020","pricing":"$49/mo","weakness":"gap","strength":"s"},{"name":"Co2","estMRR":"$200K","founded":"2019","pricing":"$99/mo","weakness":"gap","strength":"s"},{"name":"Co3","estMRR":"$30K","founded":"2022","pricing":"$29/mo","weakness":"gap","strength":"s"},{"name":"Co4","estMRR":"$100K","founded":"2021","pricing":"$79/mo","weakness":"gap","strength":"s"}],"indirectCompetitors":["c1","c2","c3","c4"],"marketGap":"gap","pricingBenchmark":"$X-$Y/mo","swot":{"strengths":["s1","s2"],"weaknesses":["w1","w2"],"opportunities":["o1","o2"],"threats":["t1","t2"]},"competitorInsight":"insight"}\nReal companies only.`,
+VC:i=>`VC Evaluator. IDEA:"${i}". JSON only:\n{"overallScore":70,"ycPercentile":"top 25%","ycCriteria":[{"criterion":"Problem Intensity","score":7,"note":"n"},{"criterion":"Market Timing","score":7,"note":"n"},{"criterion":"Solution Elegance","score":6,"note":"n"},{"criterion":"Founder-Market Fit","score":6,"note":"n"},{"criterion":"Defensibility","score":5,"note":"n"},{"criterion":"Scalability","score":8,"note":"n"},{"criterion":"Revenue Potential","score":7,"note":"n"},{"criterion":"Competition Moat","score":5,"note":"n"},{"criterion":"User Love Potential","score":7,"note":"n"},{"criterion":"Speed to Revenue","score":8,"note":"n"}],"paulGrahamTake":"PG take","killConditions":["f1","f2","f3"],"vcVerdict":"PIVOT","vcNote":"note"}`,
+TECH:i=>`Tech Expert. IDEA:"${i}". JSON only no markdown:\n{"techComplexityScore":7,"buildTimeWeeks":"4-6 weeks","mvpFeatures":["f1","f2","f3","f4","f5"],"nicetohaveFeatures":["v1","v2","v3"],"recommendedStack":{"frontend":"Next.js","backend":"Node.js","database":"Postgres","ai":"Claude API","hosting":"Vercel","auth":"Clerk"},"noCodeOption":"Webflow+Zapier","buildCostEstimate":"$3K-$15K","biggestTechRisk":"risk","validationShortcut":"shortcut","techInsight":"insight"}`,
+FIN:i=>`Finance Agent. IDEA:"${i}". JSON only:\n{"monetizationScore":72,"topModels":[{"model":"SaaS","ltv":"$800","cac":"$120","ltvCacRatio":"6.7:1","why":"why"},{"model":"Usage","ltv":"$600","cac":"$90","ltvCacRatio":"6.7:1","why":"why"},{"model":"Freemium","ltv":"$400","cac":"$40","ltvCacRatio":"10:1","why":"why"}],"suggestedPricing":"$29 starter $79 pro","conservative":{"label":"Conservative","assumption":"low","m3MRR":"$2,000","m6MRR":"$6,000","m12MRR":"$15,000","customers12mo":"50","breakEven":"Month 8"},"realistic":{"label":"Realistic","assumption":"medium","m3MRR":"$5,000","m6MRR":"$18,000","m12MRR":"$45,000","customers12mo":"150","breakEven":"Month 5"},"optimistic":{"label":"Optimistic","assumption":"high","m3MRR":"$15,000","m6MRR":"$45,000","m12MRR":"$120,000","customers12mo":"400","breakEven":"Month 3"},"topCACChannels":["SEO $40","PH $20","LinkedIn $150"],"finInsight":"insight"}`
+};
+function synP(idea,ad){const slim={ds:ad.market?.demandScore,tam:ad.market?.tam,trend:ad.market?.trendDirection,comps:ad.comp?.directCompetitors?.map(c=>c.name),gap:ad.comp?.marketGap,vcScore:ad.vc?.overallScore,vcV:ad.vc?.vcVerdict,kills:ad.vc?.killConditions,build:ad.tech?.buildTimeWeeks,mon:ad.fin?.monetizationScore,m12:ad.fin?.realistic?.m12MRR};return`Synthesis. IDEA:"${idea}". DATA:${JSON.stringify(slim)}. JSON only:\n{"finalVerdict":"GO","overallScore":65,"brutalHonesty":"3-4 harsh sentences about real risks","ideaVariants":[{"title":"V1","why":"why"},{"title":"V2","why":"why"},{"title":"V3","why":"why"}],"playbook":{"week1":{"title":"Problem Validation","days":[{"day":"Day 1-2","task":"task"},{"day":"Day 3-5","task":"task"},{"day":"Day 6-7","task":"task"}]},"week2":{"title":"Research","days":[{"day":"Day 8-10","task":"task"},{"day":"Day 11-12","task":"task"},{"day":"Day 13-14","task":"task"}]},"week3":{"title":"Landing Page","days":[{"day":"Day 15-17","task":"task"},{"day":"Day 18-20","task":"task"},{"day":"Day 21","task":"task"}]},"week4":{"title":"MVP","days":[{"day":"Day 22-24","task":"task"},{"day":"Day 25-27","task":"task"},{"day":"Day 28-30","task":"task"}]}},"landingPageHook":"headline","interviewQuestion":"question?"}`}
+function xj(t){let s=t.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```\s*$/,'').trim();try{return JSON.parse(s)}catch(_){}const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a!==-1&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(_){}}let r=s.slice(Math.max(0,a));for(let i=r.length;i>10;i--){try{return JSON.parse(r.slice(0,i))}catch(_){}}throw new Error('JSON parse failed')}
+async function cA(name,idea,retries=3){for(let att=1;att<=retries;att++){const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,messages:[{role:'user',content:P[name](idea)}]})});if(res.status===429){setS(`Rate limited — retrying in ${att*8}s…`,0);await sl(att*8000);continue}if(!res.ok){const e=await res.text();throw new Error(`Agent ${name} HTTP ${res.status}: ${e.slice(0,100)}`)}const d=await res.json();if(d.error)throw new Error(`${name}: ${d.error.message}`);const txt=d.content?.map(b=>b.text||'').join('')||'';if(!txt.trim())throw new Error(`${name} empty`);try{return xj(txt)}catch(e){throw new Error(`${name} parse: ${e.message}`)}}throw new Error(`${name} failed`)}
+async function cSyn(idea,agents){const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,messages:[{role:'user',content:synP(idea,agents)}]})});if(!res.ok)throw new Error(`Synthesis HTTP ${res.status}`);const d=await res.json();if(d.error)throw new Error(`Synthesis: ${d.error.message}`);const txt=d.content?.map(b=>b.text||'').join('')||'';if(!txt.trim())throw new Error('Synthesis empty');try{return xj(txt)}catch(e){throw new Error(`Synthesis parse: ${e.message}`)}}
+function dlR(){const d=window._kv||{};const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='kova-analysis.json';a.click();URL.revokeObjectURL(u)}
+</script>
+</body>
+</html>
